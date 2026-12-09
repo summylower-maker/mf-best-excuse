@@ -20,6 +20,8 @@ def output_target():
 def copy_entry():
     with open(entry_source(), encoding="utf-8") as source:
         content = source.read()
+    if not content.strip():
+        raise ValueError("entry.txt is empty, nothing to submit")
     target = output_target()
     os.makedirs(os.path.dirname(target), exist_ok=True)
     with open(target, "w", encoding="utf-8") as dest:
